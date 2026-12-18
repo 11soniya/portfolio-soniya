@@ -30,10 +30,23 @@ export function TopNav({ onFocusEpisodes }: TopNavProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navBg =
-    scrolled || viewMode !== "home"
-      ? "bg-[#080808]/90 backdrop-blur-md border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
-      : "bg-gradient-to-b from-black/75 via-black/25 to-transparent border-b border-transparent";
+  const navBg = scrolled
+    ? "bg-black/90 backdrop-blur-md border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
+    : "bg-gradient-to-b from-black/75 via-black/25 to-transparent border-b border-transparent";
+
+  const openProjectsView = () => {
+    setViewMode("archive");
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  };
+
+  const openAboutView = () => {
+    setViewMode("about");
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  };
 
   return (
     <header
@@ -93,7 +106,7 @@ export function TopNav({ onFocusEpisodes }: TopNavProps) {
               Episodes
             </button>
             <button
-              onClick={() => setViewMode("archive")}
+              onClick={openProjectsView}
               className={`text-[13px] font-medium tracking-wide transition-colors ${
                 viewMode === "archive"
                   ? "font-semibold text-white"
@@ -103,8 +116,12 @@ export function TopNav({ onFocusEpisodes }: TopNavProps) {
               Projects
             </button>
             <button
-              onClick={() => setShowMoreInfo(true)}
-              className="text-[13px] font-medium tracking-wide text-white/70 transition-colors hover:text-white"
+              onClick={openAboutView}
+              className={`text-[13px] font-medium tracking-wide transition-colors ${
+                viewMode === "about"
+                  ? "font-semibold text-white"
+                  : "text-white/70 hover:text-white"
+              }`}
             >
               About
             </button>
@@ -161,12 +178,17 @@ export function TopNav({ onFocusEpisodes }: TopNavProps) {
           Episodes
         </button>
         <button
-          onClick={() => setViewMode("archive")}
+          onClick={openProjectsView}
           className={viewMode === "archive" ? "font-semibold text-white" : ""}
         >
           Projects
         </button>
-        <button onClick={() => setShowMoreInfo(true)}>About</button>
+        <button
+          onClick={openAboutView}
+          className={viewMode === "about" ? "font-semibold text-white" : ""}
+        >
+          About
+        </button>
         <button onClick={() => setShowResumeModal(true)}>Resume</button>
       </nav>
     </header>

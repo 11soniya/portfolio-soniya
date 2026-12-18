@@ -5,8 +5,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   Check,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   Film,
   Info,
   Play,
@@ -14,37 +12,23 @@ import {
   Volume2,
   X,
 } from "lucide-react";
-import { EPISODES_DATA, EPISODES_ORDER } from "@/data/episodesData";
 import { PROFILE_DATA } from "@/data/profileData";
 import { getMediaAsset } from "@/data/mediaConfig";
 import { EpisodeId } from "@/data/types";
 import { useSeriesStore } from "@/store/useSeriesStore";
 import { useAudioEngine } from "@/hooks/useAudioEngine";
-import { CurvedCarousel3D } from "./CurvedCarousel3D";
+import { EpisodesSection } from "./EpisodesSection";
 
 interface HeroLandingProps {
   carouselRef: React.RefObject<HTMLDivElement | null>;
 }
 
-const EPISODE_CAROUSEL_TITLES: Record<EpisodeId, string> = {
-  prequel: "00 — Before It All Began",
-  "semester-01": "01 — The Classroom Era",
-  "semester-02": "02 — The First Taste of Reality",
-  "semester-03": "03 — The First Real Build",
-  "semester-04": "04 — The Idea Machine",
-  "semester-05": "05 — Still Building",
-  finale: "06 — The Creative Side",
-};
-
 export function HeroLanding({ carouselRef }: HeroLandingProps) {
-  const [selectedSeason, setSelectedSeason] = useState<"s1" | "upcoming">("s1");
-  const [carouselIdx, setCarouselIdx] = useState(0);
   const [trailerOpen, setTrailerOpen] = useState(false);
 
   const inMyList = useSeriesStore((s) => s.inMyList);
 
   const unlockAudioAndStart = useSeriesStore((s) => s.unlockAudioAndStart);
-  const playEpisode = useSeriesStore((s) => s.playEpisode);
   const toggleMyList = useSeriesStore((s) => s.toggleMyList);
   const setShowMoreInfo = useSeriesStore((s) => s.setShowMoreInfo);
 
@@ -56,14 +40,6 @@ export function HeroLanding({ carouselRef }: HeroLandingProps) {
     unlockAudio();
     unlockAudioAndStart(epId, 0);
     setTimeout(() => playSfx("netflix-tudum"), 40);
-  };
-
-  const rotateCarousel = (delta: number) => {
-    setCarouselIdx((prev) => {
-      const next = (prev + delta + EPISODES_ORDER.length) % EPISODES_ORDER.length;
-      return next;
-    });
-    playSfx("click");
   };
 
   const scrollToEpisodes = () => {
@@ -243,126 +219,7 @@ export function HeroLanding({ carouselRef }: HeroLandingProps) {
       </section>
 
       {/* 2. EPISODE BROWSING SECTION BELOW THE HERO */}
-      <section
-        id="episodes"
-        ref={carouselRef}
-        className="relative z-10 mx-auto max-w-[1480px] scroll-mt-20 px-5 pt-10 pb-20 sm:px-10 sm:pt-14 sm:pb-24"
-      >
-        {/* Header + Season Selector + Carousel Controls */}
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-4">
-              <h2 className="font-display text-3xl tracking-[0.08em] text-white sm:text-4xl">
-                EPISODES
-              </h2>
-
-              {/* Season Selector */}
-              <div className="relative">
-                <select
-                  aria-label="Select Season"
-                  value={selectedSeason}
-                  onChange={(e) =>
-                    setSelectedSeason(e.target.value as "s1" | "upcoming")
-                  }
-                  className="appearance-none rounded-lg border border-white/15 bg-[#141417] py-1.5 pr-8 pl-3.5 text-xs font-semibold tracking-wide text-white transition hover:border-white/30 focus:border-[#E50914] focus:outline-none"
-                >
-                  <option value="s1">Season 1 • 7 Episodes</option>
-                  <option value="upcoming">Season 2 • Coming Soon</option>
-                </select>
-                <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-white/60" />
-              </div>
-            </div>
-
-            <p className="mt-1.5 text-sm text-[#A0A0A0]">
-              From pre-college dreams to robotics arenas, hackathons, and
-              building real software.
-            </p>
-          </div>
-
-          {selectedSeason === "s1" && (
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => rotateCarousel(-1)}
-                aria-label="Previous episode"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#121215] text-white/80 transition hover:border-white/35 hover:text-white"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                onClick={() => rotateCarousel(1)}
-                aria-label="Next episode"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#121215] text-white/80 transition hover:border-white/35 hover:text-white"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          )}
-        </div>
-
-        {selectedSeason === "upcoming" ? (
-          <div className="rounded-xl border border-white/10 bg-[#111114] p-10 text-center shadow-[0_14px_34px_rgba(0,0,0,0.65)]">
-            <p className="font-mono text-xs tracking-[0.26em] text-[#E50914]">
-              SEASON 2 — IN DEVELOPMENT
-            </p>
-            <h3 className="mt-2 font-display text-3xl tracking-wider text-white">
-              SEMESTERS 06–08 &amp; BEYOND
-            </h3>
-            <p className="mx-auto mt-2 max-w-lg text-sm text-[#A0A0A0]">
-              Season 1 is currently live through Semester 05. New chapters and
-              shipped builds will drop here as the story continues.
-            </p>
-          </div>
-        ) : (
-          <div>
-            <CurvedCarousel3D
-              activeIndex={carouselIdx}
-              visibleNeighbors={1}
-              onActiveIndexChange={(nextIdx) => {
-                setCarouselIdx(nextIdx);
-                playSfx("click");
-              }}
-              ariaLabel="Season 1 Episodes 3D Carousel"
-            >
-              {EPISODES_ORDER.map((epId, idx) => {
-                const ep = EPISODES_DATA[epId];
-                const thumb = getMediaAsset(ep.thumbnailMediaKey);
-                const isSelected = idx === carouselIdx;
-
-                return (
-                  <button
-                    key={ep.id}
-                    onClick={() => {
-                      unlockAudio();
-                      playEpisode(ep.id, 0);
-                      setTimeout(() => playSfx("whoosh"), 30);
-                    }}
-                    aria-label={EPISODE_CAROUSEL_TITLES[ep.id]}
-                    className={`group relative aspect-[16/10] w-[300px] shrink-0 overflow-hidden rounded-[2px] border bg-[#111114] transition-all duration-300 focus:outline-none sm:w-[440px] lg:w-[560px] ${
-                      isSelected
-                        ? "border-white/20 shadow-[0_30px_80px_rgba(0,0,0,0.95)]"
-                        : "border-white/[0.08] shadow-[0_18px_45px_rgba(0,0,0,0.8)]"
-                    }`}
-                  >
-                    {thumb.src ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        src={thumb.src}
-                        alt={EPISODE_CAROUSEL_TITLES[ep.id]}
-                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    ) : null}
-                  </button>
-                );
-              })}
-            </CurvedCarousel3D>
-
-            {/* Single-line title below the image for the centered episode only */}
-            <p className="mt-4 truncate text-center text-sm font-medium tracking-wide text-white/90 sm:text-base">
-              {EPISODE_CAROUSEL_TITLES[EPISODES_ORDER[carouselIdx]]}
-            </p>
-          </div>
-        )}
-      </section>
+      <EpisodesSection sectionRef={carouselRef} />
 
       {/* INLINE TRAILER PREVIEW OVERLAY */}
       <AnimatePresence>

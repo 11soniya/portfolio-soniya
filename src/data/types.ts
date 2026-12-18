@@ -110,6 +110,14 @@ export interface ExposureMilestone {
 export interface ProjectItem {
   id: string;
   title: string;
+  /** Enormous uppercase title displayed behind the image in the scroll showcase */
+  showcaseName?: string;
+  /** Main editable cover/screenshot image path (e.g. "/media/proj-sahyak-cover.jpg") */
+  coverImage: string;
+  /** Optional additional screenshots for future expansion */
+  additionalImages?: string[];
+  /** Concise 2–3-line editorial summary shown in the project detail modal */
+  description?: string;
   tagline: string;
   category: "Hackathon" | "Freelance" | "Personal" | "Experiment";
   semesterIntroduced: string;

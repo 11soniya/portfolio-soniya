@@ -1,17 +1,109 @@
 import { ProjectItem } from "./types";
 
 /**
- * EDITABLE PROJECTS ARCHIVE DATA
+ * EDITABLE PROJECTS DATA & SHOWCASE CONFIGURATION
  * -----------------------------------------------------------------
- * SAHYAK is featured first as Soniya's first full-stack application.
- * All stack, architecture, feature, and URL fields below are marked
- * clearly as editable placeholders until real project specs & links
- * are plugged in.
+ * Listed Projects:
+ * 1. Toonverse AI      -> public/media/toonverse-ai.png
+ * 2. CreatorFind       -> public/media/creatorfind.png
+ * 3. ReactLab          -> public/media/reactlab.png
+ * 4. Sahayak           -> public/media/sahayak.png
+ * 5. College Winds     -> public/media/college-winds.png
+ * 6. Astra Drobotics   -> public/media/astra-drobotics.png
+ *
+ * Replace `liveUrl` with each project's real deployed `https://...` URL
+ * to display the "VIEW LIVE PROJECT ↗" button in the detail modal.
+ * Add verified technology tags inside `technologies`.
  */
 export const PROJECTS_DATA: ProjectItem[] = [
   {
+    id: "toonverse-ai",
+    title: "Toonverse AI",
+    showcaseName: "TOONVERSE AI",
+    coverImage: "/media/toonverse-ai.png",
+    additionalImages: [],
+    description:
+      "Turns study notes into visual comics and interactive game-arena challenges, combining missions, quiz battles, and speed challenges inside one creative learning dashboard.",
+    tagline: "Creative comic-based learning dashboard",
+    category: "Personal",
+    semesterIntroduced: "Semester 04",
+    episodeId: "semester-04",
+    problemStatement: "",
+    solution: "",
+    technologies: [],
+    architecture: [],
+    contribution: "",
+    demoType: "idea-ai",
+    mediaKey: "project-toonverse-ai",
+    githubUrl: "",
+    liveUrl: "https://toonverse-ai.vercel.app/",
+    isPlaceholder: false,
+    featured: true,
+  },
+  {
+    id: "creatorfind",
+    title: "CreatorFind",
+    showcaseName: "CREATORFIND",
+    coverImage: "/media/creatorfind.png",
+    additionalImages: [],
+    description:
+      "Streamlines creator discovery and outreach management by tracking discovered channels, email campaigns, and sheet sync runs from a single performance dashboard.",
+    tagline: "Creator discovery and outreach tracker",
+    category: "Personal",
+    semesterIntroduced: "Semester 04",
+    episodeId: "semester-04",
+    problemStatement:
+      "[Editable Placeholder — Creator discovery & outreach bottleneck]",
+    solution:
+      "[Editable Placeholder — Unified creator discovery, email tracking, and campaign dashboard]",
+    technologies: [],
+    architecture: [
+      "[Editable Placeholder: Discovery & Sheet Sync Pipeline]",
+      "[Editable Placeholder: Campaign Outreach Tracker]",
+    ],
+    contribution: "",
+    demoType: "idea-ai",
+    mediaKey: "project-creatorfind",
+    githubUrl: "",
+    liveUrl: "https://createrfind.vercel.app/",
+    isPlaceholder: false,
+  },
+  {
+    id: "reactlab",
+    title: "ReactLab",
+    showcaseName: "REACTLAB",
+    coverImage: "/media/reactlab.png",
+    additionalImages: [],
+    description:
+      "An interactive browser playground for React where developers create, edit, run, and manage React practicals side by side with live output.",
+    tagline: "Interactive browser playground for React",
+    category: "Experiment",
+    semesterIntroduced: "Semester 04",
+    episodeId: "semester-04",
+    problemStatement:
+      "[Editable Placeholder — Friction setting up isolated React practical experiments]",
+    solution:
+      "[Editable Placeholder — Side-by-side browser code editor and live output runner]",
+    technologies: ["React"],
+    architecture: [
+      "[Editable Placeholder: Practical Workspace Manager]",
+      "[Editable Placeholder: Live Component Preview Engine]",
+    ],
+    contribution: "",
+    demoType: "ongoing-lab",
+    mediaKey: "project-reactlab",
+    githubUrl: "",
+    liveUrl: "https://react-lab-tan.vercel.app/",
+    isPlaceholder: false,
+  },
+  {
     id: "sahyak",
-    title: "SAHYAK",
+    title: "Sahayak",
+    showcaseName: "SAHAYAK",
+    coverImage: "/media/sahayak.png",
+    additionalImages: [],
+    description:
+      "A women's safety web and mobile companion built for the Rishihood University Hackathon, delivering instant alerts, live location sharing, and immediate emergency support.",
     tagline: "Women's Safety Application — Rishihood University Hackathon Finalist",
     category: "Hackathon",
     semesterIntroduced: "Semester 03",
@@ -20,12 +112,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Triggered by disturbing women's safety incidents across India, we wanted to bridge the critical gap between distress in public spaces and immediate, reliable response.",
     solution:
       "[Editable Placeholder] A mobile-first rapid-response safety companion designed for quick SOS triggers, live situational awareness, and trusted-contact escalation.",
-    technologies: [
-      "[Editable Placeholder: Frontend Framework]",
-      "[Editable Placeholder: Backend / API]",
-      "[Editable Placeholder: Database]",
-      "[Editable Placeholder: Location / Alerts Service]",
-    ],
+    technologies: [],
     architecture: [
       "[Editable] Client App Layer -> Instant Trigger & Telemetry Capture",
       "[Editable] API Gateway -> Incident Session & Alert Dispatch",
@@ -36,94 +123,55 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "[Editable Placeholder] Co-architected the full-stack workflow, built core user-facing application flows, and collaborated under hackathon time pressure to reach the Finals.",
     demoType: "sahyak",
     mediaKey: "project-sahyak-demo",
-    githubUrl: "https://github.com/soniya-placeholder/sahyak",
-    liveUrl: "https://sahyak-demo-placeholder.example.com",
-    isPlaceholder: true,
+    githubUrl: "",
+    liveUrl: "https://frontend-phi-lemon-26.vercel.app/",
+    isPlaceholder: false,
     featured: true,
   },
   {
-    id: "sem4-idea-spark",
-    title: "EVERYDAY OBSERVATION APP",
-    tagline: "From spontaneous thought bubble to functional software",
+    id: "college-winds",
+    title: "College Winds",
+    showcaseName: "COLLEGE WINDS",
+    coverImage: "/media/college-winds.png",
+    additionalImages: [],
+    description:
+      "A cross-campus student network designed to help college students chat, collaborate, and find peers beyond a single campus.",
+    tagline: "Cross-campus student collaboration platform",
     category: "Personal",
-    semesterIntroduced: "Semester 04",
-    episodeId: "semester-04",
-    problemStatement:
-      "[Editable Placeholder] Inspired by spotting friction in everyday campus/cafe routines and asking: 'Wait... what if I build this?'",
-    solution:
-      "[Editable Placeholder] Rapidly prototyped and iterated with AI-assisted coding and debugging while keeping engineering decisions human-led.",
-    technologies: [
-      "[Editable Placeholder: UI Stack]",
-      "[Editable Placeholder: Backend / Automation]",
-      "[Editable Placeholder: AI Accelerator Workflow]",
-    ],
-    architecture: [
-      "[Editable] Observation Capture -> Structured Problem Spec",
-      "[Editable] Rapid Prototype Engine -> Interactive UI + API",
-      "[Editable] Iteration Loop -> Manual Testing & Edge-Case Hardening",
-    ],
-    contribution:
-      "[Editable Placeholder] End-to-end ideation, architecture design, iterative debugging, and deployment.",
-    demoType: "idea-ai",
-    mediaKey: "project-sem4-a-demo",
-    githubUrl: "https://github.com/soniya-placeholder/sem4-idea-project",
-    liveUrl: "https://sem4-idea-placeholder.example.com",
-    isPlaceholder: true,
-  },
-  {
-    id: "sem4-freelance-build",
-    title: "FREELANCE CLIENT PLATFORM",
-    tagline: "Real client requirements shipped with modern engineering",
-    category: "Freelance",
-    semesterIntroduced: "Semester 04",
-    episodeId: "semester-04",
-    problemStatement:
-      "[Editable Placeholder] A real-world client bottleneck requiring a dependable, clean digital workflow and responsive user interface.",
-    solution:
-      "[Editable Placeholder] Designed and delivered a custom freelance build tailored to client operations, feedback cycles, and production reliability.",
-    technologies: [
-      "[Editable Placeholder: Frontend Stack]",
-      "[Editable Placeholder: Server / Cloud]",
-      "[Editable Placeholder: Database]",
-    ],
-    architecture: [
-      "[Editable] Client Interface -> Responsive Web Application",
-      "[Editable] Business Logic Layer -> Validated Workflows",
-      "[Editable] Persistent Storage -> Structured Client Data",
-    ],
-    contribution:
-      "[Editable Placeholder] Freelance scoping, architecture, full-stack implementation, and client handoff.",
-    demoType: "freelance-ops",
-    mediaKey: "project-sem4-freelance-demo",
-    githubUrl: "https://github.com/soniya-placeholder/sem4-freelance",
-    liveUrl: "https://sem4-freelance-placeholder.example.com",
-    isPlaceholder: true,
-  },
-  {
-    id: "sem5-ongoing-build",
-    title: "SEMESTER 05 — ACTIVE BUILD",
-    tagline: "Current freelance & problem-solving engineering (In Progress)",
-    category: "Experiment",
     semesterIntroduced: "Semester 05",
     episodeId: "semester-05",
-    problemStatement:
-      "[Editable Placeholder] Ongoing Semester 5 initiative tackling a fresh real-world problem alongside active freelance delivery.",
-    solution:
-      "[Editable Placeholder] Currently in active development — combining accumulated full-stack depth with creative engineering.",
-    technologies: [
-      "[Editable Placeholder: Current Tech Stack]",
-      "[Editable Placeholder: Active Experimentation Tools]",
-    ],
-    architecture: [
-      "[Editable] Active Sprint -> Iterative Architecture & Validation",
-      "[Editable] Production Target -> Scalable Deployment Pipeline",
-    ],
-    contribution:
-      "[Editable Placeholder] Lead developer — actively architecting, coding, and shipping.",
+    problemStatement: "",
+    solution: "",
+    technologies: [],
+    architecture: [],
+    contribution: "",
     demoType: "ongoing-lab",
-    mediaKey: "project-sem5-demo",
-    githubUrl: "https://github.com/soniya-placeholder/sem5-ongoing",
-    liveUrl: "https://sem5-ongoing-placeholder.example.com",
-    isPlaceholder: true,
+    mediaKey: "project-college-winds",
+    githubUrl: "",
+    liveUrl: "https://collagewinds.dev/",
+    isPlaceholder: false,
+  },
+  {
+    id: "astra-drobotics",
+    title: "Astra Drobotics",
+    showcaseName: "ASTRA DROBOTICS",
+    coverImage: "/media/astra-drobotics.png",
+    additionalImages: [],
+    description:
+      "An indigenous drone and robotics technology showcase presenting autonomous aerial hardware engineering and mission systems.",
+    tagline: "Indigenous drone and robotics technology platform",
+    category: "Freelance",
+    semesterIntroduced: "Semester 05",
+    episodeId: "semester-05",
+    problemStatement: "",
+    solution: "",
+    technologies: [],
+    architecture: [],
+    contribution: "",
+    demoType: "freelance-ops",
+    mediaKey: "project-astra-drobotics",
+    githubUrl: "",
+    liveUrl: "https://www.astradrobotics.in/",
+    isPlaceholder: false,
   },
 ];

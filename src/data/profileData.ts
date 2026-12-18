@@ -1,3 +1,11 @@
+export interface AchievementItem {
+  id: string;
+  title: string;
+  venue: string;
+  result: string;
+  certificateUrl?: string;
+}
+
 export const PROFILE_DATA = {
   protagonistName: "Soniya",
   seriesTitle: "THE DEVELOPER",
@@ -6,35 +14,92 @@ export const PROFILE_DATA = {
   seasonBadge: "SEASON 1 • 7 EPISODES • INTERACTIVE DOCUMENTARY",
   maturityRating: "U/A 13+",
   releaseYear: "2026",
-  /** Replace these placeholder links with Soniya's real URLs */
-  contact: {
-    email: "soniya.dev.placeholder@example.com",
-    github: "https://github.com/soniya-placeholder",
-    linkedin: "https://linkedin.com/in/soniya-placeholder",
-    resumeUrl: "#resume-placeholder",
-    location: "India • Currently in Semester 5",
-    isPlaceholder: true,
+  profilePhoto: "/media/id-card-photo.jpg",
+
+  /** Personal identity details (editable) */
+  identity: {
+    name: "Soniya",
+    /** Replace with actual age when desired */
+    age: "—",
+    degree: "Bachelor of Technology",
+    program: "Computer Science & Engineering",
+    institution: "Lovely Professional University",
+    currentCgpa: "8.67",
   },
+
+  /** Real links from Soniya's Resume PDF (add Instagram / X / YouTube URLs anytime) */
+  contact: {
+    email: "soniya041114@gmail.com",
+    github: "https://github.com/11soniya",
+    linkedin: "https://www.linkedin.com/in/soniya-dalal11",
+    instagram: "",
+    x: "",
+    youtube: "",
+    resumeUrl: "/Soniya-Resume.pdf",
+    location: "India • Currently in Semester 5",
+    isPlaceholder: false,
+  },
+
   aboutBio:
     "I'm Soniya — a builder, robotics competitor, hackathon finalist, and full-stack developer documenting how a nervous first-semester student playing it safe evolved into an engineer turning everyday observations into shipped products.",
+
   highlights: [
     "Member of Innovation Studio (Robotics Club)",
-    "First Runner-Up — NIT Kurukshetra Robotics Competition",
-    "Finalist — Rishihood University Hackathon (SAHYAK)",
-    "Freelance Builder & AI-Accelerated Full-Stack Developer",
+    "Second Position — National-Level Robotics Competition (NIT Kurukshetra)",
+    "Finalist — Paranox 2.0 Hackathon at Rishihood University (Sahayak)",
+    "Top 30 — Intra-University Coding Challenge (Neo Colab)",
   ],
-  /** Editable Resume Summary for the interactive Resume Modal / Archive */
+
+  /** Verified achievements from Soniya's Resume & attached screenshot; add `certificateUrl` when available */
+  achievements: [
+    {
+      id: "starhacks-rexia",
+      title: "StarHacks 1.0, Rexia'26",
+      venue: "Starex University",
+      result: "1st Runner-Up",
+      certificateUrl: "",
+    },
+    {
+      id: "neo-colab-coding",
+      title: "Intra-University Coding Challenge",
+      venue: "Neo Colab",
+      result: "Top 30",
+      certificateUrl: "",
+    },
+    {
+      id: "prompt-to-pixel",
+      title: "Prompt to Pixel, Renaissance Techspan'26",
+      venue: "Bharati Vidyapeeth",
+      result: "1st Position",
+      certificateUrl: "",
+    },
+    {
+      id: "paranox-hackathon",
+      title: "Paranox 2.0 Hackathon",
+      venue: "Rishihood University",
+      result: "Finalist · Top 1% among 20,000+",
+      certificateUrl: "",
+    },
+    {
+      id: "nit-kkr-robotics",
+      title: "National-Level Robotics Competition, Techspardha'25",
+      venue: "NIT Kurukshetra",
+      result: "2nd Position",
+      certificateUrl: "",
+    },
+  ] as AchievementItem[],
+
   resume: {
     headline: "Full-Stack Developer • Robotics Builder • Creative Technologist",
     education: {
-      degree: "B.Tech in Computer Science / Engineering (Editable Placeholder)",
-      institution: "University Name (Editable Placeholder)",
-      timeline: "2024 – 2028 • Currently Semester 05",
+      degree: "Bachelor of Technology in Computer Science and Engineering",
+      institution: "Lovely Professional University",
+      timeline: "Aug 2024 – Present",
     },
     achievements: [
-      "First Runner-Up at NIT Kurukshetra Robotics Competition (Semester 2)",
-      "Hackathon Finalist at Rishihood University — Built SAHYAK Women's Safety App (Semester 3)",
-      "Delivered multiple freelance & problem-solving software builds (Semesters 4–5)",
+      "Second Position at National-Level Robotics Competition — NIT Kurukshetra (Mar 2025)",
+      "Finalist Recognition at Paranox 2.0 Hackathon — Sahayak, Rishihood University (Oct 2025)",
+      "Top 30 Participants in Intra-University Coding Challenge — Neo Colab (Apr 2026)",
     ],
   },
 };
