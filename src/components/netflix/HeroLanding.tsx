@@ -1,20 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import React from "react";
+import { motion } from "framer-motion";
 import {
   Check,
   ChevronDown,
-  Film,
   Info,
   Play,
   Plus,
-  Volume2,
-  X,
 } from "lucide-react";
 import { PROFILE_DATA } from "@/data/profileData";
 import { getMediaAsset } from "@/data/mediaConfig";
-import { EpisodeId } from "@/data/types";
 import { useSeriesStore } from "@/store/useSeriesStore";
 import { useAudioEngine } from "@/hooks/useAudioEngine";
 import { EpisodesSection } from "./EpisodesSection";
@@ -24,26 +20,21 @@ interface HeroLandingProps {
 }
 
 export function HeroLanding({ carouselRef }: HeroLandingProps) {
-  const [trailerOpen, setTrailerOpen] = useState(false);
-
   const inMyList = useSeriesStore((s) => s.inMyList);
 
-  const unlockAudioAndStart = useSeriesStore((s) => s.unlockAudioAndStart);
   const toggleMyList = useSeriesStore((s) => s.toggleMyList);
   const setShowMoreInfo = useSeriesStore((s) => s.setShowMoreInfo);
+  const setShowComingSoonModal = useSeriesStore(
+    (s) => s.setShowComingSoonModal
+  );
 
-  const { unlockAudio, playSfx } = useAudioEngine();
+  const { playSfx } = useAudioEngine();
 
   const heroAsset = getMediaAsset("hero-trailer");
 
-  const handlePlaySeries = (epId: EpisodeId = "prequel") => {
-    unlockAudio();
-    unlockAudioAndStart(epId, 0);
-    setTimeout(() => playSfx("netflix-tudum"), 40);
-  };
-
-  const scrollToEpisodes = () => {
-    carouselRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const handleOpenEpisodesComingSoon = () => {
+    playSfx("click");
+    setShowComingSoonModal(true);
   };
 
   return (
@@ -107,32 +98,32 @@ export function HeroLanding({ carouselRef }: HeroLandingProps) {
             </motion.h1>
 
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.12 }}
-              className="mt-4 flex flex-wrap items-center gap-2.5 text-xs font-medium text-white/85 sm:text-sm"
+              transition={{ duration: 0.45, delay: 0.1 }}
+              className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-normal tracking-wide text-white/60 sm:text-xs"
             >
-              <span className="font-bold text-emerald-400">99% Match</span>
-              <span className="text-white/40">•</span>
+              <span className="font-medium text-emerald-400/90">99% Match</span>
+              <span className="text-white/25">·</span>
               <span>{PROFILE_DATA.releaseYear}</span>
-              <span className="rounded-[3px] border border-white/35 px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-white/90">
+              <span className="rounded-[2px] border border-white/20 px-1 py-px text-[9.5px] tracking-wider text-white/65">
                 {PROFILE_DATA.maturityRating}
               </span>
               <span>7 Episodes</span>
-              <span className="rounded-[3px] border border-white/35 px-1.5 py-0.5 font-mono text-[10px] text-white/90">
+              <span className="rounded-[2px] border border-white/20 px-1 py-px font-mono text-[9.5px] text-white/65">
                 HD
               </span>
-              <span className="text-white/40">•</span>
-              <span className="font-semibold text-white">
+              <span className="text-white/25">·</span>
+              <span className="text-white/75">
                 Starring {PROFILE_DATA.protagonistName}
               </span>
             </motion.div>
 
             <motion.p
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.18 }}
-              className="mt-4 max-w-lg text-base leading-relaxed text-white/90 sm:text-lg"
+              transition={{ duration: 0.45, delay: 0.15 }}
+              className="mt-3 max-w-md text-[13px] leading-relaxed font-normal text-white/70 sm:text-sm"
             >
               {PROFILE_DATA.synopsis}
             </motion.p>
@@ -140,27 +131,15 @@ export function HeroLanding({ carouselRef }: HeroLandingProps) {
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.24 }}
-              className="mt-7 flex flex-wrap items-center gap-3"
+              transition={{ duration: 0.5, delay: 0.22 }}
+              className="mt-5 flex flex-wrap items-center gap-2.5"
             >
               <button
-                onClick={() => handlePlaySeries("prequel")}
-                className="flex items-center gap-2 rounded-[6px] bg-white px-6 py-2.5 text-sm font-bold tracking-wide text-black shadow-lg transition hover:bg-white/90 sm:px-7 sm:py-3"
+                onClick={handleOpenEpisodesComingSoon}
+                className="flex items-center gap-1.5 rounded-[5px] bg-white px-4 py-2 text-xs font-bold tracking-wide text-black shadow-lg transition hover:bg-white/90"
               >
-                <Play className="h-5 w-5 fill-black" />
+                <Play className="h-3.5 w-3.5 fill-black" />
                 <span>Play</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  unlockAudio();
-                  setTrailerOpen(true);
-                  playSfx("whoosh");
-                }}
-                className="flex items-center gap-2 rounded-[6px] bg-white/15 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/25 sm:py-3"
-              >
-                <Film className="h-4 w-4" />
-                <span>Trailer</span>
               </button>
 
               <button
@@ -168,17 +147,17 @@ export function HeroLanding({ carouselRef }: HeroLandingProps) {
                   toggleMyList();
                   playSfx("click");
                 }}
-                className="flex items-center gap-2 rounded-[6px] bg-white/15 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/25 sm:py-3"
+                className="flex items-center gap-1.5 rounded-[5px] bg-white/15 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-white/25"
                 aria-label={inMyList ? "Remove from My List" : "Add to My List"}
               >
                 {inMyList ? (
                   <>
-                    <Check className="h-4 w-4 text-emerald-400" />
+                    <Check className="h-3.5 w-3.5 text-emerald-400" />
                     <span>In My List</span>
                   </>
                 ) : (
                   <>
-                    <Plus className="h-4 w-4" />
+                    <Plus className="h-3.5 w-3.5" />
                     <span>Add to My List</span>
                   </>
                 )}
@@ -186,31 +165,19 @@ export function HeroLanding({ carouselRef }: HeroLandingProps) {
 
               <button
                 onClick={() => setShowMoreInfo(true)}
-                className="flex items-center gap-2 rounded-[6px] bg-white/15 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/25 sm:py-3"
+                className="flex items-center gap-1.5 rounded-[5px] bg-white/15 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-white/25"
               >
-                <Info className="h-4 w-4" />
+                <Info className="h-3.5 w-3.5" />
                 <span>More Info</span>
               </button>
             </motion.div>
-
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-              className="mt-5 flex items-center gap-2 text-xs text-white/60"
-            >
-              <Volume2 className="h-3.5 w-3.5 text-[#E50914]" />
-              <span>
-                Audio experience &amp; subtitles begin when you press Play.
-              </span>
-            </motion.p>
           </div>
         </div>
 
-        {/* Subtle Bottom Scroll Cue */}
+        {/* Bottom Episodes Cue */}
         <button
-          onClick={scrollToEpisodes}
-          aria-label="Scroll to Episodes"
+          onClick={handleOpenEpisodesComingSoon}
+          aria-label="Episodes Coming Soon"
           className="hidden md:flex md:absolute md:bottom-4 md:left-1/2 md:z-10 md:-translate-x-1/2 items-center gap-1.5 text-[11px] font-medium tracking-[0.22em] text-white/55 transition hover:text-white"
         >
           <span>EPISODES</span>
@@ -218,72 +185,8 @@ export function HeroLanding({ carouselRef }: HeroLandingProps) {
         </button>
       </section>
 
-      {/* 2. EPISODE BROWSING SECTION BELOW THE HERO */}
+      {/* 2. EXPERIENCES FILM ROLL SECTION BELOW THE HERO */}
       <EpisodesSection sectionRef={carouselRef} />
-
-      {/* INLINE TRAILER PREVIEW OVERLAY */}
-      <AnimatePresence>
-        {trailerOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setTrailerOpen(false)}
-            className="fixed inset-0 z-[75] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl overflow-hidden rounded-xl border border-white/15 bg-[#0d0d10] shadow-2xl"
-            >
-              <button
-                onClick={() => setTrailerOpen(false)}
-                aria-label="Close Trailer"
-                className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white hover:bg-[#E50914]"
-              >
-                <X className="h-5 w-5" />
-              </button>
-
-              <div className="relative aspect-video w-full overflow-hidden">
-                {heroAsset.src && (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={heroAsset.src}
-                    alt="Series Trailer Preview"
-                    className="h-full w-full object-cover opacity-75"
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d10] via-black/40 to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6 sm:bottom-10 sm:left-10">
-                  <p className="font-mono text-[11px] tracking-[0.28em] text-[#E50914]">
-                    OFFICIAL INTERACTIVE TRAILER
-                  </p>
-                  <h3 className="mt-1 font-display text-4xl tracking-wider text-white sm:text-6xl">
-                    THE DEVELOPER — SEASON 1
-                  </h3>
-                  <p className="mt-2 max-w-xl text-sm text-white/85">
-                    From an Indian railway station and 9-to-5 classrooms to
-                    robotics arenas, hackathon finals, and building real
-                    products.
-                  </p>
-                  <button
-                    onClick={() => {
-                      setTrailerOpen(false);
-                      handlePlaySeries("prequel");
-                    }}
-                    className="mt-5 flex items-center gap-2 rounded-[6px] bg-white px-6 py-2.5 text-sm font-bold text-black hover:bg-white/90"
-                  >
-                    <Play className="h-4 w-4 fill-black" />
-                    <span>Watch Episode 00</span>
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

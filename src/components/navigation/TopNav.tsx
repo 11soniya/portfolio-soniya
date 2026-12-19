@@ -2,24 +2,17 @@
 
 import React, { useEffect, useState } from "react";
 import { useSeriesStore } from "@/store/useSeriesStore";
-import { EPISODES_DATA } from "@/data/episodesData";
 
-interface TopNavProps {
-  onFocusEpisodes?: () => void;
-}
-
-export function TopNav({ onFocusEpisodes }: TopNavProps) {
+export function TopNav() {
   const [scrolled, setScrolled] = useState(false);
 
   const viewMode = useSeriesStore((s) => s.viewMode);
-  const hasStartedOnce = useSeriesStore((s) => s.hasStartedOnce);
-  const currentEpisodeId = useSeriesStore((s) => s.currentEpisodeId);
   const setViewMode = useSeriesStore((s) => s.setViewMode);
-  const resumeWatching = useSeriesStore((s) => s.resumeWatching);
+  const setShowComingSoonModal = useSeriesStore(
+    (s) => s.setShowComingSoonModal
+  );
   const setShowMoreInfo = useSeriesStore((s) => s.setShowMoreInfo);
   const setShowResumeModal = useSeriesStore((s) => s.setShowResumeModal);
-
-  const currentEp = EPISODES_DATA[currentEpisodeId];
 
   useEffect(() => {
     const onScroll = () => {
@@ -93,14 +86,7 @@ export function TopNav({ onFocusEpisodes }: TopNavProps) {
               Home
             </button>
             <button
-              onClick={() => {
-                if (viewMode !== "home") {
-                  setViewMode("home");
-                  setTimeout(() => onFocusEpisodes?.(), 100);
-                } else {
-                  onFocusEpisodes?.();
-                }
-              }}
+              onClick={() => setShowComingSoonModal(true)}
               className="text-[13px] font-medium tracking-wide text-white/70 transition-colors hover:text-white"
             >
               Episodes
@@ -134,19 +120,8 @@ export function TopNav({ onFocusEpisodes }: TopNavProps) {
           </nav>
         </div>
 
-        {/* Right: Continue Cue + Profile Mark */}
+        {/* Right: Profile Mark */}
         <div className="flex items-center gap-4">
-          {hasStartedOnce && viewMode === "home" && (
-            <button
-              onClick={resumeWatching}
-              className="hidden text-xs font-medium tracking-wide text-white/80 transition hover:text-white sm:inline-block"
-            >
-              Continue:{" "}
-              <span className="font-semibold text-[#E50914]">
-                {currentEp.shortTitle}
-              </span>
-            </button>
-          )}
           <button
             onClick={() => setShowMoreInfo(true)}
             className="flex h-7 w-7 items-center justify-center rounded-[4px] bg-gradient-to-br from-[#E50914] to-rose-900 font-mono text-[11px] font-bold text-white transition hover:opacity-90"
@@ -169,12 +144,7 @@ export function TopNav({ onFocusEpisodes }: TopNavProps) {
         >
           Home
         </button>
-        <button
-          onClick={() => {
-            setViewMode("home");
-            setTimeout(() => onFocusEpisodes?.(), 100);
-          }}
-        >
+        <button onClick={() => setShowComingSoonModal(true)}>
           Episodes
         </button>
         <button

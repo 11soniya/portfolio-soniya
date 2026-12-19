@@ -6,6 +6,7 @@ import { TopNav } from "@/components/navigation/TopNav";
 import { OpeningSequence } from "@/components/netflix/OpeningSequence";
 import { HeroLanding } from "@/components/netflix/HeroLanding";
 import { MoreInfoModal } from "@/components/netflix/MoreInfoModal";
+import { EpisodesComingSoonModal } from "@/components/netflix/EpisodesComingSoonModal";
 import { ResumeAndContactModals } from "@/components/netflix/ResumeAndContactModals";
 import { CinematicPlayer } from "@/components/player/CinematicPlayer";
 import { EngineeringArchive } from "@/components/projects/EngineeringArchive";
@@ -21,17 +22,13 @@ export default function HomePage() {
   const setShowResumeModal = useSeriesStore((s) => s.setShowResumeModal);
   const setShowContactModal = useSeriesStore((s) => s.setShowContactModal);
 
-  const focusEpisodes = () => {
-    carouselRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
     <main className="relative min-h-screen bg-[#080808] text-white">
       {!introFinished && viewMode === "home" && (
         <OpeningSequence onComplete={() => setIntroFinished(true)} />
       )}
 
-      {viewMode !== "watch" && <TopNav onFocusEpisodes={focusEpisodes} />}
+      {viewMode !== "watch" && <TopNav />}
 
       {viewMode === "home" && (
         <>
@@ -41,10 +38,10 @@ export default function HomePage() {
             <div className="mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-6">
               <div>
                 <p className="font-display text-2xl tracking-[0.14em] text-white">
-                  THE DEVELOPER
+                  SONIYA
                 </p>
                 <p className="mt-1 font-mono text-[11px] tracking-[0.2em] text-white/45">
-                  AN INTERACTIVE ORIGINAL SERIES • SONIYA
+                  AN INTERACTIVE ORIGINAL SERIES
                 </p>
               </div>
 
@@ -91,6 +88,7 @@ export default function HomePage() {
       {viewMode === "watch" && <CinematicPlayer />}
 
       <MoreInfoModal />
+      <EpisodesComingSoonModal />
       <ResumeAndContactModals />
     </main>
   );

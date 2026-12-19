@@ -57,35 +57,40 @@ export const PROFILE_DATA = {
       title: "StarHacks 1.0, Rexia'26",
       venue: "Starex University",
       result: "1st Runner-Up",
-      certificateUrl: "",
+      certificateUrl:
+        "https://drive.google.com/file/d/15JNPUsJ7xDouEHOCazFhdXTmE_6A9PIx/view?usp=sharing",
     },
     {
       id: "neo-colab-coding",
       title: "Intra-University Coding Challenge",
       venue: "Neo Colab",
       result: "Top 30",
-      certificateUrl: "",
+      certificateUrl:
+        "https://drive.google.com/file/d/1gJITNtQS7Ru80d8dza_G8sW__sDJNgya/view?usp=drive_link",
     },
     {
       id: "prompt-to-pixel",
       title: "Prompt to Pixel, Renaissance Techspan'26",
       venue: "Bharati Vidyapeeth",
       result: "1st Position",
-      certificateUrl: "",
+      certificateUrl:
+        "https://drive.google.com/file/d/1wfTxrezqaUZyjmufwndYDLNy_lahuVYh/view?usp=sharing",
     },
     {
       id: "paranox-hackathon",
       title: "Paranox 2.0 Hackathon",
       venue: "Rishihood University",
       result: "Finalist · Top 1% among 20,000+",
-      certificateUrl: "",
+      certificateUrl:
+        "https://drive.google.com/file/d/1aYjBSnjRchwBfiY5vzqWqeMZbSF3Dmgo/view?usp=sharing",
     },
     {
       id: "nit-kkr-robotics",
       title: "National-Level Robotics Competition, Techspardha'25",
       venue: "NIT Kurukshetra",
       result: "2nd Position",
-      certificateUrl: "",
+      certificateUrl:
+        "https://drive.google.com/file/d/17CIGMe03flmisdgK9nX31WGpCSC-3R12/view?usp=sharing",
     },
   ] as AchievementItem[],
 

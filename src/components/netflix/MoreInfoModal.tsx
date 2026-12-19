@@ -1,26 +1,62 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FileText, FolderGit2, Play, X } from "lucide-react";
-import { EPISODES_DATA, EPISODES_ORDER } from "@/data/episodesData";
-import { PROFILE_DATA } from "@/data/profileData";
-import { getMediaAsset } from "@/data/mediaConfig";
+import { ArrowDownRight, X } from "lucide-react";
 import { useSeriesStore } from "@/store/useSeriesStore";
-import { useAudioEngine } from "@/hooks/useAudioEngine";
-import { ProgressionDashboard } from "@/components/progression/ProgressionDashboard";
+import { AnimeEventEyes } from "./AnimeEventEyes";
+
+function subscribeReducedMotion(cb: () => void) {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getReducedMotionServerSnapshot() {
+  return false;
+}
 
 export function MoreInfoModal() {
-  const [tab, setTab] = useState<"episodes" | "progression">("episodes");
-
   const showMoreInfo = useSeriesStore((s) => s.showMoreInfo);
   const setShowMoreInfo = useSeriesStore((s) => s.setShowMoreInfo);
-  const playEpisode = useSeriesStore((s) => s.playEpisode);
+  const viewMode = useSeriesStore((s) => s.viewMode);
   const setViewMode = useSeriesStore((s) => s.setViewMode);
-  const setShowResumeModal = useSeriesStore((s) => s.setShowResumeModal);
-  const { unlockAudio, playSfx } = useAudioEngine();
 
-  const heroAsset = getMediaAsset("hero-trailer");
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot
+  );
+
+  useEffect(() => {
+    if (!showMoreInfo) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowMoreInfo(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showMoreInfo, setShowMoreInfo]);
+
+  const handleExplorePortfolio = () => {
+    setShowMoreInfo(false);
+    const scrollToPortfolio = () => {
+      const target = document.getElementById("episodes");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    if (viewMode !== "home") {
+      setViewMode("home");
+      setTimeout(scrollToPortfolio, 120);
+    } else {
+      scrollToPortfolio();
+    }
+  };
 
   return (
     <AnimatePresence>
@@ -29,181 +65,86 @@ export function MoreInfoModal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-black/85 px-4 py-10 backdrop-blur-md"
+          transition={{ duration: 0.22 }}
           onClick={() => setShowMoreInfo(false)}
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="more-info-series-title"
+            initial={
+              reducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.96, y: 10 }
+            }
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 12 }}
-            transition={{ duration: 0.25 }}
+            exit={
+              reducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.97, y: 6 }
+            }
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl overflow-hidden rounded-lg bg-[#141416] shadow-2xl ring-1 ring-white/15"
+            className="relative w-full max-w-[380px] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#101013] shadow-[0_32px_85px_rgba(0,0,0,0.92)]"
           >
-            {/* Cinematic Top Still */}
-            <div className="relative h-64 w-full overflow-hidden sm:h-80">
-              {heroAsset.src && (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={heroAsset.src}
-                  alt="THE DEVELOPER"
-                  className="h-full w-full object-cover object-[60%_20%] sm:object-center"
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#141416] via-black/45 to-black/25" />
+            {/* Subtle Close Button */}
+            <button
+              type="button"
+              onClick={() => setShowMoreInfo(false)}
+              aria-label="Close More Info"
+              className="absolute top-3.5 right-3.5 z-30 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white/75 transition hover:bg-black/75 hover:text-white focus:outline-none"
+            >
+              <X className="h-4 w-4" />
+            </button>
 
-              <button
-                onClick={() => setShowMoreInfo(false)}
-                aria-label="Close More Info"
-                className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-black/75 text-white transition hover:bg-[#E50914]"
-              >
-                <X className="h-5 w-5" />
-              </button>
-
-              <div className="absolute bottom-5 left-6 right-6 sm:left-8">
-                <p className="font-mono text-[10px] tracking-[0.28em] text-[#E50914]">
-                  {PROFILE_DATA.seriesTagline}
-                </p>
-                <h2 className="font-display text-4xl tracking-wider text-white sm:text-6xl">
-                  {PROFILE_DATA.seriesTitle}
-                </h2>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <button
-                    onClick={() => {
-                      unlockAudio();
-                      playEpisode("prequel", 0);
-                      setTimeout(() => playSfx("netflix-tudum"), 30);
-                    }}
-                    className="flex items-center gap-2 rounded-[4px] bg-white px-5 py-2 text-xs font-bold text-black hover:bg-white/85"
-                  >
-                    <Play className="h-4 w-4 fill-black" />
-                    <span>Play</span>
-                  </button>
-                  <button
-                    onClick={() => {
-                      setShowMoreInfo(false);
-                      setViewMode("archive");
-                    }}
-                    className="flex items-center gap-2 rounded-[4px] bg-white/15 px-4 py-2 text-xs font-semibold text-white hover:bg-white/25"
-                  >
-                    <FolderGit2 className="h-4 w-4" />
-                    <span>Engineering Archive</span>
-                  </button>
-                  <button
-                    onClick={() => {
-                      setShowMoreInfo(false);
-                      setShowResumeModal(true);
-                    }}
-                    className="flex items-center gap-2 rounded-[4px] bg-white/15 px-4 py-2 text-xs font-semibold text-white hover:bg-white/25"
-                  >
-                    <FileText className="h-4 w-4" />
-                    <span>Resume</span>
-                  </button>
-                </div>
-              </div>
+            {/* Clean Subtle Crop of Existing Anime Artwork */}
+            <div className="relative h-[176px] w-full overflow-hidden bg-[#4F1524] sm:h-[192px]">
+              <AnimeEventEyes
+                eventId="exp-paranox-rishihood"
+                variant="partial-eye-crop"
+                reducedMotion={reducedMotion}
+              />
             </div>
 
-            {/* Body */}
-            <div className="space-y-6 p-6 sm:p-8">
-              <div className="grid gap-6 sm:grid-cols-12">
-                <p className="text-sm leading-relaxed text-white/90 sm:col-span-8">
-                  {PROFILE_DATA.aboutBio}
-                </p>
-                <div className="space-y-1.5 text-xs text-[#A0A0A0] sm:col-span-4">
-                  <p>
-                    <span className="text-white/50">Starring:</span>{" "}
-                    <span className="text-white">Soniya</span>
-                  </p>
-                  <p>
-                    <span className="text-white/50">Genres:</span>{" "}
-                    <span className="text-white">
-                      Interactive Documentary, Engineering, Creative Tech
-                    </span>
-                  </p>
-                  <p>
-                    <span className="text-white/50">Status:</span>{" "}
-                    <span className="text-[#E50914]">
-                      Semester 05 In Progress
-                    </span>
-                  </p>
-                </div>
+            {/* Minimal Dark Series Info Panel */}
+            <div className="bg-[#101013] px-7 py-6 text-center">
+              <p className="font-mono text-[9.5px] tracking-[0.28em] text-[#E50914] uppercase">
+                THE SERIES
+              </p>
+
+              <h3
+                id="more-info-series-title"
+                className="mt-2 font-display text-4xl leading-none tracking-[0.12em] text-white"
+              >
+                THE DEVELOPER
+              </h3>
+
+              <p className="mt-2.5 text-xs leading-relaxed text-zinc-400">
+                An interactive documentary following my journey through college,
+                competitions, experiments and real-world software projects.
+              </p>
+
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 font-mono text-[10.5px] tracking-[0.06em] text-zinc-300/90">
+                <span>7 Episodes</span>
+                <span aria-hidden="true" className="text-zinc-600">
+                  ·
+                </span>
+                <span>6 Projects</span>
+                <span aria-hidden="true" className="text-zinc-600">
+                  ·
+                </span>
+                <span>Semester 05 — In Progress</span>
               </div>
 
-              {/* Modal Sub-Tabs: Episodes | Progression */}
-              <div className="flex gap-6 border-b border-white/10">
-                <button
-                  onClick={() => setTab("episodes")}
-                  className={`pb-2.5 text-xs font-bold tracking-widest uppercase transition ${
-                    tab === "episodes"
-                      ? "border-b-2 border-[#E50914] text-white"
-                      : "text-[#A0A0A0] hover:text-white"
-                  }`}
-                >
-                  Episodes (7)
-                </button>
-                <button
-                  onClick={() => setTab("progression")}
-                  className={`pb-2.5 text-xs font-bold tracking-widest uppercase transition ${
-                    tab === "progression"
-                      ? "border-b-2 border-[#E50914] text-white"
-                      : "text-[#A0A0A0] hover:text-white"
-                  }`}
-                >
-                  Progression &amp; Skills
-                </button>
-              </div>
-
-              {tab === "episodes" ? (
-                <div className="divide-y divide-white/10">
-                  {EPISODES_ORDER.map((epId, idx) => {
-                    const ep = EPISODES_DATA[epId];
-                    const thumb = getMediaAsset(ep.thumbnailMediaKey);
-                    return (
-                      <button
-                        key={ep.id}
-                        onClick={() => {
-                          unlockAudio();
-                          playEpisode(ep.id, 0);
-                          setTimeout(() => playSfx("whoosh"), 30);
-                        }}
-                        className="group flex w-full items-center gap-4 py-4 text-left transition hover:bg-white/[0.03]"
-                      >
-                        <span className="w-6 text-center font-display text-2xl text-white/50 group-hover:text-white">
-                          {idx}
-                        </span>
-                        <div className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-[3px] bg-black">
-                          {thumb.src && (
-                            /* eslint-disable-next-line @next/next/no-img-element */
-                            <img
-                              src={thumb.src}
-                              alt={ep.title}
-                              className="h-full w-full object-cover"
-                            />
-                          )}
-                          <div className="absolute inset-0 flex items-center justify-center bg-black/35 opacity-0 transition group-hover:opacity-100">
-                            <Play className="h-5 w-5 fill-white text-white" />
-                          </div>
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <h4 className="truncate font-semibold text-white">
-                              {ep.title}
-                            </h4>
-                            <span className="shrink-0 font-mono text-[11px] text-[#A0A0A0]">
-                              {ep.durationLabel}
-                            </span>
-                          </div>
-                          <p className="mt-1 line-clamp-2 text-xs text-[#A0A0A0]">
-                            {ep.synopsis}
-                          </p>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              ) : (
-                <ProgressionDashboard upToEpisode="semester-05" />
-              )}
+              <button
+                type="button"
+                onClick={handleExplorePortfolio}
+                className="mt-5 inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2 text-xs font-medium tracking-[0.06em] text-white/90 transition hover:border-white/30 hover:bg-white/[0.09] hover:text-white focus:outline-none"
+              >
+                <span>Explore Portfolio</span>
+                <ArrowDownRight className="h-3.5 w-3.5 text-white/65" />
+              </button>
             </div>
           </motion.div>
         </motion.div>

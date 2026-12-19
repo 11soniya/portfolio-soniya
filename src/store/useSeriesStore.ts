@@ -25,6 +25,7 @@ interface SeriesState {
   audioUnlocked: boolean;
   showMoreInfo: boolean;
   showEpisodeSelector: boolean;
+  showComingSoonModal: boolean;
   showResumeModal: boolean;
   showContactModal: boolean;
   selectedProjectId: string | null;
@@ -52,6 +53,7 @@ interface SeriesState {
   toggleMyList: () => void;
   setShowMoreInfo: (open: boolean) => void;
   setShowEpisodeSelector: (open: boolean) => void;
+  setShowComingSoonModal: (open: boolean) => void;
   setShowResumeModal: (open: boolean) => void;
   setShowContactModal: (open: boolean) => void;
   setSelectedProjectId: (id: string | null) => void;
@@ -78,6 +80,7 @@ export const useSeriesStore = create<SeriesState>()(
       audioUnlocked: false,
       showMoreInfo: false,
       showEpisodeSelector: false,
+      showComingSoonModal: false,
       showResumeModal: false,
       showContactModal: false,
       selectedProjectId: null,
@@ -88,6 +91,7 @@ export const useSeriesStore = create<SeriesState>()(
           isPlaying: mode === "watch",
           showMoreInfo: false,
           showEpisodeSelector: false,
+          showComingSoonModal: false,
         }),
 
       unlockAudioAndStart: (episodeId = "prequel", sceneIndex = 0) =>
@@ -229,6 +233,7 @@ export const useSeriesStore = create<SeriesState>()(
 
       setShowMoreInfo: (open) => set({ showMoreInfo: open }),
       setShowEpisodeSelector: (open) => set({ showEpisodeSelector: open }),
+      setShowComingSoonModal: (open) => set({ showComingSoonModal: open }),
       setShowResumeModal: (open) => set({ showResumeModal: open }),
       setShowContactModal: (open) => set({ showContactModal: open }),
       setSelectedProjectId: (id) => set({ selectedProjectId: id }),
