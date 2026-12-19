@@ -20,6 +20,10 @@ export function OpeningSequence({ onComplete }: OpeningSequenceProps) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReduced) {
+      if (line1Ref.current) {
+        line1Ref.current.style.opacity = "1";
+        line1Ref.current.style.visibility = "visible";
+      }
       const timer = setTimeout(onComplete, 900);
       return () => clearTimeout(timer);
     }
@@ -101,7 +105,7 @@ export function OpeningSequence({ onComplete }: OpeningSequenceProps) {
       <div className="relative flex h-32 w-full max-w-3xl items-center justify-center">
         <div
           ref={line1Ref}
-          className="absolute inset-0 flex flex-col items-center justify-center"
+          className="invisible absolute inset-0 flex flex-col items-center justify-center opacity-0"
         >
           <p className="font-display text-4xl tracking-[0.14em] text-white sm:text-6xl md:text-7xl">
             HI, I&apos;M SONIYA.
@@ -110,7 +114,7 @@ export function OpeningSequence({ onComplete }: OpeningSequenceProps) {
 
         <div
           ref={line2Ref}
-          className="absolute inset-0 flex flex-col items-center justify-center"
+          className="invisible absolute inset-0 flex flex-col items-center justify-center opacity-0"
         >
           <p className="font-kinetic text-2xl font-extrabold tracking-tight text-white/95 sm:text-4xl md:text-5xl">
             LOOKING FOR A PORTFOLIO?
@@ -119,7 +123,7 @@ export function OpeningSequence({ onComplete }: OpeningSequenceProps) {
 
         <div
           ref={line3Ref}
-          className="absolute inset-0 flex flex-col items-center justify-center"
+          className="invisible absolute inset-0 flex flex-col items-center justify-center opacity-0"
         >
           <p className="font-display text-4xl tracking-[0.16em] text-[#E50914] sm:text-6xl md:text-7xl">
             LET&apos;S WATCH TOGETHER.

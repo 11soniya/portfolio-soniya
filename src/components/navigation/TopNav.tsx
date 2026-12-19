@@ -62,7 +62,7 @@ export function TopNav() {
               S
             </span>
             <span className="font-display text-lg tracking-[0.18em] text-white sm:text-xl">
-              THE DEVELOPER
+              SONIYA
             </span>
           </button>
 
@@ -77,11 +77,10 @@ export function TopNav() {
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }
               }}
-              className={`text-[13px] font-medium tracking-wide transition-colors ${
-                viewMode === "home"
+              className={`text-[13px] font-medium tracking-wide transition-colors ${viewMode === "home"
                   ? "font-semibold text-white"
                   : "text-white/70 hover:text-white"
-              }`}
+                }`}
             >
               Home
             </button>
@@ -93,21 +92,19 @@ export function TopNav() {
             </button>
             <button
               onClick={openProjectsView}
-              className={`text-[13px] font-medium tracking-wide transition-colors ${
-                viewMode === "archive"
+              className={`text-[13px] font-medium tracking-wide transition-colors ${viewMode === "archive"
                   ? "font-semibold text-white"
                   : "text-white/70 hover:text-white"
-              }`}
+                }`}
             >
               Projects
             </button>
             <button
               onClick={openAboutView}
-              className={`text-[13px] font-medium tracking-wide transition-colors ${
-                viewMode === "about"
+              className={`text-[13px] font-medium tracking-wide transition-colors ${viewMode === "about"
                   ? "font-semibold text-white"
                   : "text-white/70 hover:text-white"
-              }`}
+                }`}
             >
               About
             </button>
